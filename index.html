@@ -1,0 +1,3366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Epic Games Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg-page: #0a0a0a;
+        --bg-nav: #121216;
+        --bg-card: #202024;
+        --bg-card-hover: #2a2a2e;
+        --bg-input: #202024;
+        --bg-overlay: rgba(0, 0, 0, 0.75);
+        --blue: #0074e4;
+        --blue-hover: #005bb5;
+        --blue-light: #26bbff;
+        --green: #26bbff;
+        --discount-green: #00e36b;
+        --free-blue: #0074e4;
+        --text-white: #f5f5f5;
+        --text-gray: #999;
+        --text-dark: #666;
+        --border: #2a2a2e;
+        --border-light: #333;
+        --radius-sm: 4px;
+        --radius: 8px;
+        --radius-lg: 12px;
+        --radius-xl: 16px;
+        --font: "Inter", system-ui, -apple-system, sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg-page);
+        color: var(--text-white);
+        overflow-x: hidden;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        cursor: pointer;
+        font-family: var(--font);
+        background: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #444;
+        border-radius: 3px;
+      }
+      .epic-logo {
+        display: inline-block;
+        background: url("https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg")
+          no-repeat center/contain;
+      }
+
+      /* ═══ TOP BAR ═══ */
+      .topbar {
+        background: #0a0a0e;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        border-bottom: 1px solid #222;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .topbar-brand {
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 1.5px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      .topbar-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .topbar-links a {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-gray);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .topbar-links a:hover {
+        color: #fff;
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .topbar-right .globe-btn {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-gray);
+        font-size: 11px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .topbar-right .globe-btn:hover {
+        color: #fff;
+      }
+      .topbar-right .signin-link {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 6px 14px;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .topbar-right .signin-link:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* ═══ MAIN NAV ═══ */
+      .mainnav {
+        background: var(--bg-nav);
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #222;
+      }
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .nav-logo .shield {
+        width: 28px;
+        height: 32px;
+      }
+      .nav-logo .logo-arrow {
+        display: none;
+        width: 14px;
+        height: 14px;
+        color: var(--text-gray);
+        margin-left: -4px;
+      }
+      .nav-logo .store-text {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-menu a {
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-gray);
+        border-radius: var(--radius);
+        transition: all 0.2s;
+        position: relative;
+      }
+      .nav-menu a:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .nav-menu a.active {
+        color: #fff;
+      }
+      .nav-menu a.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 2px;
+        background: var(--blue);
+        border-radius: 1px;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        position: relative;
+      }
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .nav-btn svg {
+        width: 20px;
+        height: 20px;
+        color: var(--text-gray);
+      }
+      .nav-btn .dot {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 6px;
+        height: 6px;
+        background: var(--blue);
+        border-radius: 50%;
+      }
+      .hamburger {
+        display: none;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background 0.2s;
+      }
+      .hamburger:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .hamburger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: #fff;
+        border-radius: 1px;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .hamburger span::before,
+      .hamburger span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 18px;
+        height: 2px;
+        background: #fff;
+        border-radius: 1px;
+        transition: all 0.2s;
+      }
+      .hamburger span::before {
+        top: -6px;
+      }
+      .hamburger span::after {
+        top: 6px;
+      }
+      .hamburger.open span {
+        background: transparent;
+      }
+      .hamburger.open span::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      .hamburger.open span::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+      .install-btn {
+        display: none;
+        padding: 7px 16px;
+        border-radius: var(--radius);
+        background: #00d4ff;
+        color: #000;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition: background 0.2s;
+      }
+      .install-btn:hover {
+        background: #00bfe6;
+      }
+
+      /* ═══ SECONDARY NAV (mobile) ═══ */
+      .secondary-nav {
+        display: none;
+        height: 44px;
+        background: var(--bg-page);
+        border-bottom: 1px solid #222;
+        padding: 0 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .secondary-nav .sec-search {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .secondary-nav .sec-search:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .secondary-nav .sec-search svg {
+        width: 20px;
+        height: 20px;
+        color: var(--text-gray);
+      }
+      .secondary-nav .sec-discover {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .secondary-nav .sec-discover svg {
+        width: 16px;
+        height: 16px;
+        color: var(--text-gray);
+      }
+
+      /* ═══ MOBILE MENU ═══ */
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 94px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-page);
+        z-index: 99;
+        padding: 16px;
+        flex-direction: column;
+        gap: 4px;
+        overflow-y: auto;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        padding: 14px 16px;
+        font-size: 15px;
+        font-weight: 500;
+        border-radius: var(--radius);
+        color: var(--text-gray);
+      }
+      .mobile-menu a:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .mobile-menu .mobile-signin {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: var(--radius);
+        background: var(--blue);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      /* ═══ CONTAINER ═══ */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ═══ HERO ═══ */
+      .hero {
+        position: relative;
+        margin: 20px 24px 0;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        height: 480px;
+      }
+      .hero-slides {
+        display: flex;
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .hero-slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      .hero-slide-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center top;
+      }
+      .hero-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.82) 0%,
+          rgba(0, 0, 0, 0.45) 40%,
+          transparent 65%
+        );
+      }
+      .hero-content {
+        position: absolute;
+        bottom: 60px;
+        left: 48px;
+        z-index: 2;
+        max-width: 480px;
+      }
+      .hero-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-gray);
+        margin-bottom: 12px;
+      }
+      .hero-title {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+      }
+      .hero-desc {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-blue {
+        padding: 10px 28px;
+        border-radius: var(--radius);
+        background: var(--blue);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-blue:hover {
+        background: var(--blue-hover);
+      }
+      .btn-ghost {
+        padding: 10px 28px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .hero-nav {
+        position: absolute;
+        bottom: 24px;
+        right: 48px;
+        display: flex;
+        gap: 6px;
+        z-index: 3;
+      }
+      .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+      }
+      .hero-dot.active {
+        background: #fff;
+        width: 24px;
+        border-radius: 4px;
+      }
+      .hero-arrows {
+        position: absolute;
+        top: 50%;
+        right: 48px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 3;
+      }
+      .hero-arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .hero-arrow:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .hero-arrow svg {
+        width: 16px;
+        height: 16px;
+        color: #fff;
+      }
+      .hero-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: var(--blue);
+        z-index: 3;
+        border-radius: 0 2px 2px 0;
+      }
+      .hero-price-mobile {
+        display: none;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-white);
+      }
+      .hero-bookmark {
+        display: none;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .hero-bookmark:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+      .hero-bookmark svg {
+        width: 16px;
+        height: 16px;
+        color: #fff;
+      }
+
+      /* ═══ SECTIONS ═══ */
+      .section {
+        padding: 32px 0 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-more {
+        font-size: 12px;
+        color: var(--text-gray);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: color 0.2s;
+      }
+      .section-more:hover {
+        color: #fff;
+      }
+      .section-more svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      /* ═══ FREE GAMES ═══ */
+      .free-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .free-card {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-card);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .free-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+      .free-card-img {
+        height: 240px;
+        position: relative;
+        overflow: hidden;
+      }
+      .free-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .free-card:hover img {
+        transform: scale(1.03);
+      }
+      .free-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--free-blue);
+        color: #fff;
+        padding: 3px 10px;
+        border-radius: var(--radius-sm);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .free-info {
+        padding: 14px 16px;
+      }
+      .free-name {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .free-price {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .free-price .old {
+        color: var(--text-dark);
+        text-decoration: line-through;
+        font-size: 12px;
+      }
+      .free-price .new {
+        color: var(--discount-green);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .free-timer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--text-gray);
+      }
+      .free-timer svg {
+        width: 12px;
+        height: 12px;
+        opacity: 0.6;
+      }
+      .countdown-box {
+        background: var(--bg-nav);
+        padding: 1px 5px;
+        border-radius: 3px;
+        font-weight: 600;
+        font-size: 11px;
+      }
+
+      /* ═══ CATEGORIES ═══ */
+      .cat-row {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 4px 0;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .cat-row::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-pill {
+        padding: 7px 18px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-gray);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .cat-pill:hover,
+      .cat-pill.active {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+
+      /* ═══ GAME CARDS ═══ */
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .game-card {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-card);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        cursor: pointer;
+        position: relative;
+      }
+      .game-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+      .game-card-img {
+        height: 190px;
+        position: relative;
+        overflow: hidden;
+      }
+      .game-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .game-card:hover .game-card-img img {
+        transform: scale(1.03);
+      }
+      .card-wishlist {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+        cursor: pointer;
+      }
+      .game-card:hover .card-wishlist {
+        opacity: 1;
+      }
+      .card-wishlist svg {
+        width: 14px;
+        height: 14px;
+        color: #fff;
+      }
+      .discount-tag {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        background: var(--discount-green);
+        color: #000;
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .card-info {
+        padding: 12px 14px;
+      }
+      .card-platforms {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      .card-platforms svg {
+        width: 12px;
+        height: 12px;
+        color: var(--text-dark);
+      }
+      .card-name {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-pricing {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .card-pricing .old {
+        color: var(--text-dark);
+        text-decoration: line-through;
+        font-size: 12px;
+      }
+      .card-pricing .price {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .seller-rank {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        z-index: 2;
+      }
+
+      /* ═══ RECENTLY UPDATED ═══ */
+      .recent-row {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 4px 0;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .recent-row::-webkit-scrollbar {
+        display: none;
+      }
+      .recent-card {
+        min-width: 180px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-card);
+        transition: transform 0.2s;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .recent-card:hover {
+        transform: translateY(-2px);
+      }
+      .recent-card-img {
+        height: 110px;
+        overflow: hidden;
+      }
+      .recent-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .recent-card-info {
+        padding: 10px 12px;
+      }
+      .recent-card-name {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .recent-card-tag {
+        font-size: 10px;
+        color: var(--text-dark);
+        margin-top: 2px;
+      }
+
+      /* ═══ GENRE GRID ═══ */
+      .genre-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .genre-card {
+        height: 140px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .genre-card:hover {
+        transform: translateY(-2px);
+      }
+      .genre-card-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.4s;
+      }
+      .genre-card:hover .genre-card-bg {
+        transform: scale(1.04);
+      }
+      .genre-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(0, 0, 0, 0.8) 100%
+        );
+      }
+      .genre-card span {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        z-index: 1;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      /* ═══ FOOTER ═══ */
+      .footer {
+        background: #0a0a0a;
+        border-top: 1px solid #1a1a1a;
+        margin-top: 48px;
+        padding: 48px 0 24px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        gap: 32px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      .footer-brand p {
+        font-size: 12px;
+        color: var(--text-dark);
+        line-height: 1.7;
+        max-width: 280px;
+        margin-top: 12px;
+      }
+      .footer-brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .footer-brand-logo .shield {
+        width: 24px;
+        height: 28px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .footer-social a {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--bg-card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .footer-social a:hover {
+        background: var(--blue);
+      }
+      .footer-social a svg {
+        width: 14px;
+        height: 14px;
+        color: var(--text-gray);
+      }
+      .footer-social a:hover svg {
+        color: #fff;
+      }
+      .footer-col h4 {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 12px;
+        color: var(--text-gray);
+      }
+      .footer-col a {
+        display: block;
+        font-size: 12px;
+        color: var(--text-dark);
+        padding: 3px 0;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 20px;
+        font-size: 10px;
+        color: var(--text-dark);
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 14px;
+      }
+      .footer-bottom-links a {
+        color: var(--text-dark);
+        transition: color 0.2s;
+      }
+      .footer-bottom-links a:hover {
+        color: #fff;
+      }
+
+      /* ═══ SIGN IN OVERLAY (UPDATED 2-STEP LOGIC) ═══ */
+      .signin-overlay {
+        position: fixed;
+        inset: 0;
+        background: #1a1a1e;
+        z-index: 200;
+        display: none;
+        overflow-y: auto;
+      }
+      .signin-overlay.open {
+        display: block;
+      }
+      .signin-inner {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 60px 24px 60px;
+        text-align: center;
+        position: relative;
+      }
+      
+      /* Animation classes for switching steps */
+      .login-step {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .login-step.hidden {
+        display: none;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .login-step.fade-out {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      .signin-back {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-gray);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s;
+        z-index: 201;
+        background: none;
+        border: none;
+        opacity: 0.5; /* Dimmed by default on step 1 */
+        pointer-events: none; /* Disabled on step 1 */
+      }
+      .signin-back.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .signin-back:hover {
+        color: #fff;
+      }
+      .signin-back svg {
+        width: 18px;
+        height: 18px;
+      }
+      .signin-logo-wrap {
+        margin-bottom: 20px;
+      }
+      .signin-logo-wrap .shield {
+        width: 56px;
+        height: 64px;
+        margin: 0 auto;
+        display: block;
+      }
+      .signin-heading {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+      
+      /* Input Groups */
+      .input-group {
+        text-align: left;
+        margin-bottom: 20px;
+      }
+      .input-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .input-field {
+        width: 100%;
+        height: 48px;
+        border-radius: var(--radius);
+        border: 1px solid #444;
+        background: #2a2a2e;
+        color: #fff;
+        padding: 0 14px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .input-field:focus {
+        border-color: var(--blue);
+      }
+      .input-field::placeholder {
+        color: var(--text-dark);
+      }
+      .input-error-msg {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 6px;
+        display: none;
+      }
+      .input-error-msg.visible {
+        display: block;
+      }
+      .input-group.error .input-field {
+        border-color: #ff6b6b;
+      }
+      .input-group.error .input-error-msg {
+        display: block;
+      }
+
+      .btn-cyan {
+        width: 100%;
+        height: 48px;
+        border-radius: var(--radius);
+        background: #00d4ff;
+        color: #000;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+        border: none;
+        margin-top: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-cyan:hover {
+        background: #00bfe6;
+      }
+      .btn-cyan.loading {
+        color: transparent;
+        pointer-events: none;
+      }
+      .btn-cyan.loading::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2px solid rgba(0,0,0,0.2);
+        border-top-color: #000;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .signin-create {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--text-gray);
+      }
+      .signin-create a {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      .signin-hr {
+        border: none;
+        border-top: 1px solid #333;
+        margin: 28px 0;
+      }
+      
+      /* User display in Step 2 */
+      .user-display {
+        font-size: 13px;
+        color: var(--text-gray);
+        margin-bottom: 20px;
+        padding: 12px;
+        background: #202024;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .user-display-email {
+        color: #fff;
+        font-weight: 500;
+      }
+      .user-change {
+        color: var(--blue);
+        font-size: 12px;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      .console-section {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .console-section h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .console-section p {
+        font-size: 13px;
+        color: var(--text-gray);
+        margin-bottom: 16px;
+      }
+      .console-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .console-card {
+        background: #2a2a2e;
+        border: 1px solid #333;
+        border-radius: var(--radius-lg);
+        padding: 20px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .console-card:hover {
+        background: #333;
+        border-color: #444;
+      }
+      .console-card svg,
+      .console-card .c-icon {
+        width: 40px;
+        height: 40px;
+        margin: 0 auto 8px;
+        display: block;
+      }
+      .console-card span {
+        font-size: 12px;
+        color: var(--text-gray);
+        display: block;
+        line-height: 1.3;
+      }
+      .other-section {
+        text-align: center;
+      }
+      .other-section h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .other-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .other-card {
+        background: #2a2a2e;
+        border: 1px solid #333;
+        border-radius: var(--radius-lg);
+        padding: 20px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .other-card:hover {
+        background: #333;
+        border-color: #444;
+      }
+      .other-card svg {
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 8px;
+        display: block;
+      }
+      .other-card span {
+        font-size: 12px;
+        color: var(--text-gray);
+        display: block;
+      }
+      .signin-global-error {
+        background: rgba(255, 60, 60, 0.08);
+        border: 1px solid rgba(255, 60, 60, 0.2);
+        border-radius: var(--radius);
+        padding: 10px;
+        font-size: 12px;
+        color: #ff6b6b;
+        text-align: center;
+        margin-top: 12px;
+        display: none;
+        animation: shake 0.4s ease-in-out;
+      }
+      .signin-global-error.show {
+        display: block;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        75% { transform: translateX(4px); }
+      }
+
+      .console-card img.c-icon,
+      .other-card img.c-icon {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        margin: 0 auto 10px;
+        background: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      /* ═══ FOOTER ACCORDION (mobile) ═══ */
+      .footer-accordion {
+        display: none;
+      }
+      .accordion-item {
+        border-top: 1px solid #222;
+      }
+      .accordion-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .accordion-header svg {
+        width: 20px;
+        height: 20px;
+        color: var(--text-gray);
+        transition: transform 0.2s;
+      }
+      .accordion-header.open svg {
+        transform: rotate(180deg);
+      }
+      .accordion-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .accordion-body.open {
+        max-height: 300px;
+      }
+      .accordion-body a {
+        display: block;
+        padding: 6px 0;
+        font-size: 13px;
+        color: var(--text-dark);
+      }
+      .accordion-body a:hover {
+        color: #fff;
+      }
+      .footer-store-label {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 24px 0 16px;
+      }
+      .footer-social-center {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+      .footer-social-center a {
+        color: var(--text-dark);
+        transition: color 0.2s;
+      }
+      .footer-social-center a:hover {
+        color: #fff;
+      }
+      .footer-social-center a svg {
+        width: 20px;
+        height: 20px;
+      }
+      .footer-legal-text {
+        font-size: 11px;
+        color: var(--text-dark);
+        line-height: 1.7;
+        text-align: center;
+        padding: 20px 0;
+        border-top: 1px solid #222;
+      }
+      .footer-legal-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 0;
+      }
+      .footer-legal-links a {
+        font-size: 12px;
+        color: var(--text-gray);
+        transition: color 0.2s;
+      }
+      .footer-legal-links a:hover {
+        color: #fff;
+      }
+      .footer-back-top {
+        text-align: center;
+        padding: 20px 0;
+      }
+      .footer-back-top button {
+        background: #333;
+        border: 1px solid #444;
+        color: #fff;
+        padding: 10px 24px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+      .footer-back-top button:hover {
+        background: #444;
+      }
+      .footer-back-top button svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      @media (max-width: 768px) {
+        .footer-grid {
+          display: none;
+        }
+        .footer-accordion {
+          display: block;
+        }
+      }
+
+      /* ═══ RESPONSIVE ═══ */
+      @media (max-width: 1100px) {
+        .games-grid,
+        .genre-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .hero {
+          height: 400px;
+          margin: 16px 16px 0;
+        }
+        .hero-title {
+          font-size: 28px;
+        }
+        .hero-content {
+          left: 32px;
+          bottom: 40px;
+        }
+      }
+      @media (max-width: 768px) {
+        .topbar {
+          display: none;
+        }
+        .nav-menu,
+        .nav-right .nav-btn {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .install-btn {
+          display: block;
+        }
+        .secondary-nav {
+          display: flex;
+          position: relative;
+        }
+        .nav-logo .logo-arrow {
+          display: block;
+        }
+        /* Mobile hero card-based layout */
+        .hero {
+          height: auto;
+          margin: 12px 0 0;
+          border-radius: 0;
+          overflow: visible;
+          background: transparent;
+        }
+        .hero-slides {
+          display: flex;
+          gap: 10px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          padding: 0 16px;
+          scrollbar-width: none;
+          transition: none;
+        }
+        .hero-slides::-webkit-scrollbar {
+          display: none;
+        }
+        .hero-slide {
+          min-width: 88%;
+          scroll-snap-align: start;
+          border-radius: 12px;
+          overflow: hidden;
+          background: var(--bg-card);
+          flex-shrink: 0;
+          height: auto;
+          position: relative;
+        }
+        .hero-slide::after {
+          display: none;
+        }
+        .hero-slide-bg {
+          position: relative;
+          width: 100%;
+          padding-top: 75%;
+          background-size: cover;
+          background-position: center top;
+        }
+        .hero-content {
+          position: relative;
+          bottom: auto;
+          left: auto;
+          max-width: none;
+          padding: 16px 16px 20px;
+          background: var(--bg-card);
+        }
+        .hero-badge {
+          color: #00d4ff;
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: 600;
+        }
+        .hero-title {
+          font-size: 20px;
+          font-weight: 700;
+          margin-bottom: 8px;
+        }
+        .hero-desc {
+          font-size: 13px;
+          color: var(--text-gray);
+          margin-bottom: 14px;
+          display: -webkit-box;
+          line-clamp: 3;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .hero-btns {
+          display: none;
+        }
+        .hero-price-mobile {
+          display: block;
+        }
+        .hero-bookmark {
+          display: flex;
+        }
+        .hero-arrows {
+          display: none;
+        }
+        .hero-nav {
+          position: relative;
+          right: auto;
+          bottom: auto;
+          justify-content: center;
+          padding: 16px 0;
+        }
+        .hero-progress {
+          display: none;
+        }
+        .container {
+          padding: 0 12px;
+        }
+        .free-grid {
+          grid-template-columns: 1fr;
+        }
+        .games-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .genre-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .section-title {
+          font-size: 15px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-brand {
+          grid-column: 1/-1;
+        }
+        .footer-bottom {
+          display: none;
+        }
+        .mainnav {
+          height: 50px;
+          padding: 0 12px;
+        }
+      }
+      @media (max-width: 480px) {
+        .games-grid {
+          grid-template-columns: 1fr;
+        }
+        .genre-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .signin-socials-row {
+          gap: 8px;
+        }
+        .social-icon-btn {
+          width: 42px;
+          height: 42px;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══ TOP BAR ═══ -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">Epic Games</span>
+        <div class="topbar-links">
+          <a href="#">Store</a>
+          <a href="#">Distribution</a>
+          <a href="#">Support</a>
+          <a href="#">Unreal Engine</a>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="globe-btn">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"
+            />
+          </svg>
+        </span>
+        <a class="signin-link" id="topSignin">Sign In</a>
+      </div>
+    </div>
+
+    <!-- ═══ MAIN NAV ═══ -->
+    <nav class="mainnav">
+      <div class="nav-left">
+        <a href="#" class="nav-logo">
+          <span class="epic-logo" style="width: 28px; height: 32px"></span>
+          <svg
+            class="logo-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+          <span class="store-text">Store</span>
+        </a>
+        <div class="nav-menu">
+          <a href="#" class="active">Discover</a>
+          <a href="#">Browse</a>
+          <a href="#">News</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-btn" title="Search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="nav-btn" title="Wishlist">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+            />
+          </svg>
+        </button>
+        <button class="nav-btn" title="Cart">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"
+            />
+          </svg>
+          <span class="dot"></span>
+        </button>
+        <button class="nav-btn" title="Account" id="navSignin">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </button>
+        <button class="install-btn">Install</button>
+        <div class="hamburger" id="hamburgerBtn"><span></span></div>
+      </div>
+    </nav>
+
+    <!-- Secondary nav (mobile) -->
+    <div class="secondary-nav">
+      <button class="sec-search">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      </button>
+      <div class="sec-discover">
+        Discover
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+      <div style="width: 36px"></div>
+    </div>
+
+    <!-- ═══ MOBILE MENU ═══ -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#">Discover</a>
+      <a href="#">Browse</a>
+      <a href="#">News</a>
+      <a href="#">Wishlist</a>
+      <a href="#">Cart</a>
+      <a class="mobile-signin" id="mobileSignin">Sign In</a>
+    </div>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">Coming May 22</div>
+            <h1 class="hero-title">LEGO Batman: Legacy of The Dark Knight</h1>
+            <p class="hero-desc">
+              Build your way through Gotham in this all-new LEGO adventure. Play
+              as Batman and his allies to stop the villains threatening the
+              city.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Pre-Order - £59.99</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">£59.99</div>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">Now Available</div>
+            <h1 class="hero-title">Ghostrunner 2</h1>
+            <p class="hero-desc">
+              Hardcore FPP slasher set in a post-apocalyptic cyberpunk world.
+              Boss fights, interactive story, and motorbike levels.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Buy Now - $39.99</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">$39.99</div>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/offer/ca3a9d16d131478c97fd56c138a6511a/EGS_LISATheDefinitiveEdition_DingalingProductions_Bundles_S2_1200x1600-4a9b4fc6e06e8aff136c1a3cf18292ae&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">55% Off</div>
+            <h1 class="hero-title">LISA: The Definitive Edition</h1>
+            <p class="hero-desc">
+              The complete LISA experience. Includes The Painful and The Joyful
+              in one definitive bundle.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Buy Now - $11.24</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">$11.24</div>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-z3ev6.png&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">40% Off</div>
+            <h1 class="hero-title">Castlevania Anniversary Collection</h1>
+            <p class="hero-desc">
+              Relive the classic Castlevania series with this definitive
+              collection of beloved titles.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Buy Now - $11.99</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">$11.99</div>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-bp09k.jpg&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">Featured</div>
+            <h1 class="hero-title">Monument Valley</h1>
+            <p class="hero-desc">
+              A meditative, calming puzzle game. Manipulate monuments and
+              explore surreal worlds.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Buy Now - $5.19</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">$5.19</div>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div
+            class="hero-slide-bg"
+            style="
+              background-image: url(&quot;https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1v92y.jpg&quot;);
+            "
+          ></div>
+          <div class="hero-bookmark">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">20% Off</div>
+            <h1 class="hero-title">Eternal Threads</h1>
+            <p class="hero-desc">
+              A first-person puzzle game set in a house fire aftermath. Change
+              the fate of six residents by altering the past.
+            </p>
+            <div class="hero-btns">
+              <button class="btn-blue">Buy Now - $15.99</button>
+              <button class="btn-ghost">Add to Wishlist</button>
+            </div>
+            <div class="hero-price-mobile">$15.99</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-arrows">
+        <button class="hero-arrow" id="heroPrev">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button class="hero-arrow" id="heroNext">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="hero-nav" id="heroDots">
+        <button class="hero-dot active" data-i="0"></button>
+        <button class="hero-dot" data-i="1"></button>
+        <button class="hero-dot" data-i="2"></button>
+        <button class="hero-dot" data-i="3"></button>
+        <button class="hero-dot" data-i="4"></button>
+        <button class="hero-dot" data-i="5"></button>
+      </div>
+      <div class="hero-progress" id="heroProgress"></div>
+    </section>
+
+    <div class="container">
+      <!-- FREE GAMES -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Free Games</h2>
+          <a href="#" class="section-more"
+            >View More
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="free-grid">
+          <div class="free-card">
+            <div class="free-card-img">
+              <img
+                src="https://cdn1.epicgames.com/spt-assets/fee7dc25f12c4400a5182c864fd89c66/arranger-a-rolepuzzling-adventure-1dhii.jpg"
+                alt="Arranger"
+                loading="lazy"
+              />
+              <span class="free-tag">Free Now</span>
+            </div>
+            <div class="free-info">
+              <div class="free-name">Arranger: A Role-Puzzling Adventure</div>
+              <div class="free-price">
+                <span class="old">$19.99</span><span class="new">Free</span>
+              </div>
+              <div class="free-timer">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span class="countdown-box">1d</span>
+                <span class="countdown-box">8h</span>
+                <span class="countdown-box">37m</span>
+              </div>
+            </div>
+          </div>
+          <div class="free-card">
+            <div class="free-card-img">
+              <img
+                src="https://cdn1.epicgames.com/spt-assets/113ae486fe9040d89a7fc25a501dc3b9/trash-goblin-6n7xr.png"
+                alt="Trash Goblin"
+                loading="lazy"
+              />
+              <span class="free-tag">Free Now</span>
+            </div>
+            <div class="free-info">
+              <div class="free-name">Trash Goblin</div>
+              <div class="free-price">
+                <span class="old">$19.99</span><span class="new">Free</span>
+              </div>
+              <div class="free-timer">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span class="countdown-box">1d</span>
+                <span class="countdown-box">8h</span>
+                <span class="countdown-box">37m</span>
+              </div>
+            </div>
+          </div>
+          <div class="free-card">
+            <div class="free-card-img">
+              <img
+                src="https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/image24_1200x1600-bdc90908480d4d5a96ec4535855aeff3"
+                alt="Mystery Game"
+                loading="lazy"
+              />
+              <span class="free-tag" style="background: #555">Coming Soon</span>
+            </div>
+            <div class="free-info">
+              <div class="free-name">Mystery Game</div>
+              <div class="free-price">
+                <span class="new" style="color: var(--text-gray)"
+                  >Free May 15</span
+                >
+              </div>
+              <div class="free-timer">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Mystery Game
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Browse</h2>
+        </div>
+        <div class="cat-row">
+          <button class="cat-pill active">All</button>
+          <button class="cat-pill">Action</button>
+          <button class="cat-pill">Adventure</button>
+          <button class="cat-pill">RPG</button>
+          <button class="cat-pill">Shooter</button>
+          <button class="cat-pill">Strategy</button>
+          <button class="cat-pill">Simulation</button>
+          <button class="cat-pill">Puzzle</button>
+          <button class="cat-pill">Racing</button>
+          <button class="cat-pill">Sports</button>
+          <button class="cat-pill">Horror</button>
+          <button class="cat-pill">Indie</button>
+          <button class="cat-pill">Open World</button>
+          <button class="cat-pill">Survival</button>
+        </div>
+      </section>
+
+      <!-- FEATURED -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Featured</h2>
+          <a href="#" class="section-more"
+            >View All
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="games-grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- TOP SELLERS -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Top Sellers</h2>
+          <a href="#" class="section-more"
+            >View All
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="games-grid" id="topGrid"></div>
+      </section>
+
+      <!-- RECENTLY UPDATED -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Recently Updated</h2>
+          <a href="#" class="section-more"
+            >View All
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="recent-row" id="recentRow"></div>
+      </section>
+
+      <!-- BROWSE BY GENRE -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Browse by Genre</h2>
+        </div>
+        <div class="genre-grid">
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1015/500/300&quot;);
+              "
+            ></div>
+            <span>Action</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1040/500/300&quot;);
+              "
+            ></div>
+            <span>Adventure</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1053/500/300&quot;);
+              "
+            ></div>
+            <span>RPG</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1067/500/300&quot;);
+              "
+            ></div>
+            <span>Shooter</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1073/500/300&quot;);
+              "
+            ></div>
+            <span>Strategy</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1077/500/300&quot;);
+              "
+            ></div>
+            <span>Simulation</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1080/500/300&quot;);
+              "
+            ></div>
+            <span>Horror</span>
+          </div>
+          <div class="genre-card">
+            <div
+              class="genre-card-bg"
+              style="
+                background-image: url(&quot;https://picsum.photos/id/1082/500/300&quot;);
+              "
+            ></div>
+            <span>Indie</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ SIGN IN PAGE (UPDATED) ═══ -->
+    <div class="signin-overlay" id="signinOverlay">
+      <button class="signin-back" id="signinBack">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+      <div class="signin-inner">
+        <div class="signin-logo-wrap">
+          <span
+            class="epic-logo"
+            style="width: 56px; height: 64px; margin: 0 auto"
+          ></span>
+        </div>
+        <h2 class="signin-heading">Sign in to Epic Games</h2>
+
+        <!-- STEP 1: EMAIL -->
+        <div id="login-step-1" class="login-step">
+          <div class="input-group" id="emailGroup">
+            <label class="input-label" for="emailInput">Email address</label>
+            <input type="email" id="emailInput" class="input-field" placeholder="name@example.com" autocomplete="username">
+            <div class="input-error-msg">Please enter a valid email address.</div>
+          </div>
+          <button class="btn-cyan" id="continueBtn">Continue</button>
+        </div>
+
+        <!-- STEP 2: PASSWORD -->
+        <div id="login-step-2" class="login-step hidden">
+          <div class="user-display">
+            <span id="displayEmail" class="user-display-email"></span>
+            <span id="changeEmailBtn" class="user-change">Change</span>
+          </div>
+          
+          <div class="input-group" id="passwordGroup">
+            <label class="input-label" for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" class="input-field" placeholder="Password" autocomplete="current-password">
+            <div class="input-error-msg">Please enter your password.</div>
+          </div>
+          <button class="btn-cyan" id="loginBtn">Log in now</button>
+          <div class="signin-create" style="margin-top:12px">
+            <a href="#">Forgot your password?</a>
+          </div>
+        </div>
+
+        <div class="signin-global-error" id="globalError">
+          Incorrect email or password. Please try again.
+        </div>
+
+        <hr class="signin-hr" />
+
+        <div class="console-section">
+          <h3>Only played on console?</h3>
+          <p>Sign in to access your progress and purchases</p>
+          <div class="console-grid">
+            <div
+              class="console-card"
+              onclick="
+                window.open(
+                  'https://id.sonyentertainmentnetwork.com/signin/',
+                  '_blank',
+                )
+              "
+            >
+              <img
+                class="c-icon"
+                src="https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg"
+                alt="PlayStation"
+              />
+              <span>PlayStation&#8482;<br />Network</span>
+            </div>
+            <div
+              class="console-card"
+              onclick="window.open('https://login.live.com/', '_blank')"
+            >
+              <img
+                class="c-icon"
+                src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Xbox_one_logo.svg"
+                alt="Xbox"
+              />
+              <span>Xbox<br />network</span>
+            </div>
+            <div
+              class="console-card"
+              onclick="window.open('https://accounts.nintendo.com/', '_blank')"
+            >
+              <img
+                class="c-icon"
+                src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Nintendo.svg"
+                alt="Nintendo"
+              />
+              <span>Nintendo<br />Account</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="other-section">
+          <h3>Other ways to sign in</h3>
+          <div class="other-grid">
+            <div
+              class="other-card"
+              onclick="
+                window.open('https://accounts.google.com/signin', '_blank')
+              "
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  fill="#4285F4"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              <span>Google</span>
+            </div>
+            <div
+              class="other-card"
+              onclick="
+                window.open('https://store.steampowered.com/login/', '_blank')
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="#fff">
+                <path
+                  d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.032 0 .064.001.096.002l2.866-4.146V8.93c0-2.615 2.132-4.743 4.749-4.743 2.615 0 4.745 2.128 4.745 4.743 0 2.615-2.13 4.745-4.745 4.745h-.11l-4.08 2.912c0 .042.002.084.002.126 0 1.961-1.596 3.556-3.558 3.556-1.719 0-3.156-1.222-3.49-2.845L.238 14.37c1.402 5.505 6.385 9.577 12.337 9.577 7.015 0 12.702-5.683 12.702-12.693 0-7.01-5.687-12.693-12.702-12.693z"
+                />
+              </svg>
+              <span>Steam</span>
+            </div>
+            <div
+              class="other-card"
+              onclick="window.open('https://facebook.com/login', '_blank')"
+            >
+              <svg viewBox="0 0 24 24" fill="#1877F2">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+              <span>Facebook</span>
+            </div>
+            <div
+              class="other-card"
+              onclick="
+                window.open('https://appleid.apple.com/sign-in', '_blank')
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="#fff">
+                <path
+                  d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"
+                />
+              </svg>
+              <span>Apple</span>
+            </div>
+            <div
+              class="other-card"
+              onclick="window.open('https://accounts.nintendo.com/', '_blank')"
+            >
+              <svg viewBox="0 0 48 48" fill="#E60012">
+                <rect x="4" y="8" width="15" height="32" rx="7.5" />
+                <rect x="29" y="8" width="15" height="32" rx="7.5" />
+                <rect x="19" y="8" width="10" height="32" fill="#E60012" />
+                <circle cx="11.5" cy="19" r="3" fill="#fff" />
+                <circle
+                  cx="36.5"
+                  cy="29"
+                  r="3"
+                  fill="#E60012"
+                  stroke="#fff"
+                  stroke-width="1.5"
+                />
+              </svg>
+              <span>Nintendo</span>
+            </div>
+            <div
+              class="other-card"
+              onclick="window.open('https://www.twitch.tv/login', '_blank')"
+            >
+              <svg viewBox="0 0 24 24" fill="#9147FF">
+                <path
+                  d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"
+                />
+              </svg>
+              <span>Twitch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-logo">
+              <span class="epic-logo" style="width: 24px; height: 28px"></span>
+              Epic Games
+            </div>
+            <p>
+              Your home for the best games, free weekly titles, and exclusive
+              deals.
+            </p>
+            <div class="footer-social">
+              <a href="#"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                  />
+                </svg>
+              </a>
+              <a href="#"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                  />
+                </svg>
+              </a>
+              <a href="#"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"
+                  />
+                  <polygon
+                    points="9.75 15.02 15.5 11.75 9.75 8.48"
+                    fill="#0a0a0a"
+                  />
+                </svg>
+              </a>
+              <a href="#"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="#">Support-A-Creator</a>
+            <a href="#">Publish on Epic Games</a>
+            <a href="#">Careers</a>
+            <a href="#">Company</a>
+          </div>
+          <div class="footer-col">
+            <h4>Made By Epic</h4>
+            <a href="#">Fortnite</a>
+            <a href="#">Fall Guys</a>
+            <a href="#">Rocket League</a>
+            <a href="#">Unreal Engine</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Store Refund Policy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <a href="#">Player Support</a>
+            <a href="#">Community Rules</a>
+            <a href="#">FAQs</a>
+          </div>
+        </div>
+        <!-- Mobile accordion footer -->
+        <div class="footer-accordion">
+          <div class="footer-store-label">Store</div>
+          <div class="footer-social-center">
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                />
+              </svg>
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"
+                />
+                <polygon
+                  points="9.75 15.02 15.5 11.75 9.75 8.48"
+                  fill="#0a0a0a"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Games
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">Fortnite</a><a href="#">Fall Guys</a
+              ><a href="#">Rocket League</a><a href="#">Unreal Tournament</a>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Marketplaces
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">Epic Games Store</a><a href="#">Fab</a
+              ><a href="#">itch.io</a><a href="#">ArtStation</a>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Tools
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">Unreal Engine</a><a href="#">MetaHuman</a
+              ><a href="#">Twinmotion</a><a href="#">RealityScan</a>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Online Services
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">Epic Online Services</a
+              ><a href="#">Kids Web Services</a><a href="#">Developer Portal</a>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Company
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">About</a><a href="#">Newsroom</a
+              ><a href="#">Careers</a><a href="#">Students</a>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              Resources
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="accordion-body">
+              <a href="#">Support-A-Creator</a><a href="#">Publish on Epic</a
+              ><a href="#">Fan Art Policy</a><a href="#">Community Rules</a
+              ><a href="#">FAQs</a>
+            </div>
+          </div>
+          <div class="footer-legal-text">
+            &copy; 2026 Epic Games, Inc. All rights reserved. Epic, Epic Games,
+            the Epic Games logo, Fortnite, the Fortnite logo, Unreal, Unreal
+            Engine, the Unreal Engine logo, Unreal Tournament, and the Unreal
+            Tournament logo are trademarks or registered trademarks of Epic
+            Games, Inc. in the United States of America and elsewhere. Other
+            brands or product names are the trademarks of their respective
+            owners. Our websites may contain links to other sites and resources
+            provided by third parties. These links are provided for your
+            convenience only. Epic Games has no control over the contents of
+            those sites or resources, and accepts no responsibility for them or
+            for any loss or damage that may arise from your use of them.
+          </div>
+          <div class="footer-legal-links">
+            <a href="#">Terms of service</a>
+            <a href="#">Privacy policy</a>
+            <a href="#">Safety & security</a>
+            <a href="#">Store refund policy</a>
+            <a href="#">Publisher Index</a>
+            <a href="#">Cookies Settings</a>
+          </div>
+          <div class="footer-back-top">
+            <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+              Back to top
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span
+            >&copy; 2026 Epic Games, Inc. All Rights Reserved. Epic, Epic Games,
+            the Epic Games logo, Fortnite, the Fortnite logo, Unreal, Unreal
+            Engine are trademarks or registered trademarks of Epic Games,
+            Inc.</span
+          >
+          <div class="footer-bottom-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Safety & Security</a>
+            <a href="#">Store Refund Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const featured = [
+        {
+          t: "Ghostrunner 2",
+          p: "$31.99",
+          op: "$39.99",
+          d: "-20%",
+          img: "https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07",
+          pl: ["win"],
+        },
+        {
+          t: "LISA: The Definitive Edition",
+          p: "$11.24",
+          op: "$24.99",
+          d: "-55%",
+          img: "https://cdn1.epicgames.com/offer/ca3a9d16d131478c97fd56c138a6511a/EGS_LISATheDefinitiveEdition_DingalingProductions_Bundles_S2_1200x1600-4a9b4fc6e06e8aff136c1a3cf18292ae",
+          pl: ["win"],
+        },
+        {
+          t: "Castlevania Anniversary Collection",
+          p: "$11.99",
+          op: "$19.99",
+          d: "-40%",
+          img: "https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-z3ev6.png",
+          pl: ["win"],
+        },
+        {
+          t: "Monument Valley",
+          p: "$5.19",
+          op: "$7.99",
+          d: "-35%",
+          img: "https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-bp09k.jpg",
+          pl: ["win", "mac"],
+        },
+        {
+          t: "Eternal Threads",
+          p: "$15.99",
+          op: "$19.99",
+          d: "-20%",
+          img: "https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1v92y.jpg",
+          pl: ["win"],
+        },
+        {
+          t: "Them's Fightin' Herds",
+          p: "$19.99",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/offer/a567c32599bf4d4fb609e424f3691b39/EGS_ThemsFightinHerds_Mane6Inc_S2_1200x1600-9793ee024c43026c5c2b1612c7a487d0",
+          pl: ["win"],
+        },
+        {
+          t: "Model Builder",
+          p: "$19.99",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/spt-assets/7472ec268e344e77a85e95976c0ffc6d/model-builder-1ca62.png",
+          pl: ["win"],
+        },
+        {
+          t: "Lost Castle",
+          p: "$3.99",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/spt-assets/a6d76157ad884f2c9aa470b30da9e2ff/lost-castle-1qvy6.jpg",
+          pl: ["win"],
+        },
+      ];
+      const topSellers = [
+        {
+          t: "Ghostrunner 2",
+          p: "$31.99",
+          op: "$39.99",
+          d: "-20%",
+          img: "https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07",
+          pl: ["win"],
+        },
+        {
+          t: "Castlevania Anniversary Collection",
+          p: "$11.99",
+          op: "$19.99",
+          d: "-40%",
+          img: "https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-z3ev6.png",
+          pl: ["win"],
+        },
+        {
+          t: "LISA: The Definitive Edition",
+          p: "$11.24",
+          op: "$24.99",
+          d: "-55%",
+          img: "https://cdn1.epicgames.com/offer/ca3a9d16d131478c97fd56c138a6511a/EGS_LISATheDefinitiveEdition_DingalingProductions_Bundles_S2_1200x1600-4a9b4fc6e06e8aff136c1a3cf18292ae",
+          pl: ["win"],
+        },
+        {
+          t: "Monument Valley",
+          p: "$5.19",
+          op: "$7.99",
+          d: "-35%",
+          img: "https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-bp09k.jpg",
+          pl: ["win", "mac"],
+        },
+        {
+          t: "Eternal Threads",
+          p: "$15.99",
+          op: "$19.99",
+          d: "-20%",
+          img: "https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1v92y.jpg",
+          pl: ["win"],
+        },
+        {
+          t: "Them's Fightin' Herds",
+          p: "$19.99",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/offer/a567c32599bf4d4fb609e424f3691b39/EGS_ThemsFightinHerds_Mane6Inc_S2_1200x1600-9793ee024c43026c5c2b1612c7a487d0",
+          pl: ["win"],
+        },
+        {
+          t: "Model Builder",
+          p: "$19.99",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/spt-assets/7472ec268e344e77a85e95976c0ffc6d/model-builder-1ca62.png",
+          pl: ["win"],
+        },
+        {
+          t: "Trash Goblin",
+          p: "Free",
+          op: null,
+          d: null,
+          img: "https://cdn1.epicgames.com/spt-assets/113ae486fe9040d89a7fc25a501dc3b9/trash-goblin-6n7xr.png",
+          pl: ["win"],
+        },
+      ];
+      const recent = [
+        {
+          t: "Ghostrunner 2",
+          u: "Season Update",
+          img: "https://cdn1.epicgames.com/offer/708f57aaa04b42ef885be16c8288f0ac/EGS_Ghostrunner2_OneMoreLevel_S2_1200x1600-12ae7597b946ad94ac75680eb735be07",
+        },
+        {
+          t: "LISA: Definitive Ed.",
+          u: "Definitive Update",
+          img: "https://cdn1.epicgames.com/offer/ca3a9d16d131478c97fd56c138a6511a/EGS_LISATheDefinitiveEdition_DingalingProductions_Bundles_S2_1200x1600-4a9b4fc6e06e8aff136c1a3cf18292ae",
+        },
+        {
+          t: "Monument Valley",
+          u: "New Levels",
+          img: "https://cdn1.epicgames.com/spt-assets/e56a7411805046d3b5b7253a6e4e0faa/monument-valley-bp09k.jpg",
+        },
+        {
+          t: "Castlevania",
+          u: "Anniversary Patch",
+          img: "https://cdn1.epicgames.com/spt-assets/1ff2f74ba0ef4019b6905d8abe268819/castlevania-anniversary-collection-z3ev6.png",
+        },
+        {
+          t: "Eternal Threads",
+          u: "Bug Fixes",
+          img: "https://cdn1.epicgames.com/spt-assets/08813e055af64315b8a55b2e521f4e04/eternal-threads-1v92y.jpg",
+        },
+        {
+          t: "Fightin' Herds",
+          u: "Balance Patch",
+          img: "https://cdn1.epicgames.com/offer/a567c32599bf4d4fb609e424f3691b39/EGS_ThemsFightinHerds_Mane6Inc_S2_1200x1600-9793ee024c43026c5c2b1612c7a487d0",
+        },
+        {
+          t: "Model Builder",
+          u: "New Models",
+          img: "https://cdn1.epicgames.com/spt-assets/7472ec268e344e77a85e95976c0ffc6d/model-builder-1ca62.png",
+        },
+        {
+          t: "Lost Castle",
+          u: "Expansion",
+          img: "https://cdn1.epicgames.com/spt-assets/a6d76157ad884f2c9aa470b30da9e2ff/lost-castle-1qvy6.jpg",
+        },
+        {
+          t: "Trash Goblin",
+          u: "Launch",
+          img: "https://cdn1.epicgames.com/spt-assets/113ae486fe9040d89a7fc25a501dc3b9/trash-goblin-6n7xr.png",
+        },
+        {
+          t: "Arranger",
+          u: "Puzzle Pack",
+          img: "https://cdn1.epicgames.com/spt-assets/fee7dc25f12c4400a5182c864fd89c66/arranger-a-rolepuzzling-adventure-1dhii.jpg",
+        },
+      ];
+
+      const winIcon =
+        '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="color:var(--text-dark)"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>';
+      const macIcon =
+        '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="color:var(--text-dark)"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
+
+      function card(g, i, rank) {
+        const dt = g.d ? `<span class="discount-tag">${g.d}</span>` : "";
+        const op = g.op ? `<span class="old">${g.op}</span>` : "";
+        const rk = rank ? `<span class="seller-rank">${i + 1}</span>` : "";
+        const pl = g.pl.map((p) => (p === "win" ? winIcon : macIcon)).join("");
+        return `<div class="game-card">
+    <div class="game-card-img">
+      <img src="${g.img}" alt="${g.t}" loading="lazy">
+      <div class="card-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      ${dt}${rk}
+    </div>
+    <div class="card-info">
+      <div class="card-platforms">${pl}</div>
+      <div class="card-name">${g.t}</div>
+      <div class="card-pricing">${op}<span class="price">${g.p}</span></div>
+    </div>
+  </div>`;
+      }
+
+      document.getElementById("featuredGrid").innerHTML = featured
+        .map((g, i) => card(g, i, false))
+        .join("");
+      document.getElementById("topGrid").innerHTML = topSellers
+        .map((g, i) => card(g, i, true))
+        .join("");
+      document.getElementById("recentRow").innerHTML = recent
+        .map(
+          (g) =>
+            `<div class="recent-card"><div class="recent-card-img"><img src="${g.img}" alt="${g.t}" loading="lazy"></div><div class="recent-card-info"><div class="recent-card-name">${g.t}</div><div class="recent-card-tag">${g.u}</div></div></div>`,
+        )
+        .join("");
+
+      // Hero carousel
+      let cur = 0;
+      const slides = document.querySelectorAll(".hero-slide"),
+        dots = document.querySelectorAll(".hero-dot"),
+        sc = document.getElementById("heroSlides"),
+        prog = document.getElementById("heroProgress");
+      let timer;
+      function isMobile() {
+        return window.innerWidth <= 768;
+      }
+
+      function goDesktop(i) {
+        cur = i;
+        sc.style.transform = `translateX(-${cur * 100}%)`;
+        dots.forEach((d, j) => d.classList.toggle("active", j === cur));
+        prog.style.transition = "none";
+        prog.style.width = "0%";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            prog.style.transition = "width 5s linear";
+            prog.style.width = "100%";
+          });
+        });
+        clearInterval(timer);
+        timer = setInterval(() => goDesktop((cur + 1) % slides.length), 5000);
+      }
+
+      function goMobile(i) {
+        cur = i;
+        dots.forEach((d, j) => d.classList.toggle("active", j === cur));
+        const slide = slides[i];
+        if (slide) {
+          slide.scrollIntoView({
+            behavior: "smooth",
+            inline: "start",
+            block: "nearest",
+          });
+        }
+      }
+
+      function go(i) {
+        if (isMobile()) {
+          goMobile(i);
+        } else {
+          goDesktop(i);
+        }
+      }
+
+      sc.addEventListener(
+        "scroll",
+        function () {
+          if (!isMobile()) return;
+          const scrollLeft = sc.scrollLeft;
+          const slideWidth = slides[0] ? slides[0].offsetWidth + 10 : 1;
+          const idx = Math.round(scrollLeft / slideWidth);
+          if (idx !== cur && idx >= 0 && idx < slides.length) {
+            cur = idx;
+            dots.forEach((d, j) => d.classList.toggle("active", j === cur));
+          }
+        },
+        { passive: true },
+      );
+
+      document.getElementById("heroNext").onclick = () =>
+        go((cur + 1) % slides.length);
+      document.getElementById("heroPrev").onclick = () =>
+        go((cur - 1 + slides.length) % slides.length);
+      dots.forEach((d) => (d.onclick = () => go(+d.dataset.i)));
+
+      function initHero() {
+        clearInterval(timer);
+        if (isMobile()) {
+          sc.style.transform = "none";
+          prog.style.display = "none";
+          cur = 0;
+          dots.forEach((d, j) => d.classList.toggle("active", j === 0));
+        } else {
+          sc.style.transform = "";
+          prog.style.display = "";
+          goDesktop(cur);
+        }
+      }
+      window.addEventListener("resize", initHero);
+      initHero();
+      if (!isMobile()) goDesktop(0);
+
+      // Hamburger
+      const hb = document.getElementById("hamburgerBtn"),
+        mm = document.getElementById("mobileMenu");
+      let mo = false;
+      hb.onclick = () => {
+        mo = !mo;
+        hb.classList.toggle("open", mo);
+        mm.classList.toggle("open", mo);
+      };
+
+      // Categories
+      document.querySelectorAll(".cat-pill").forEach((p) => {
+        p.onclick = () => {
+          document
+            .querySelectorAll(".cat-pill")
+            .forEach((x) => x.classList.remove("active"));
+          p.classList.add("active");
+        };
+      });
+
+      // Wishlist toggle
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest(".card-wishlist");
+        if (b) {
+          const s = b.querySelector("svg path");
+          if (b.dataset.f === "1") {
+            s.setAttribute("fill", "none");
+            s.setAttribute("stroke", "#fff");
+            b.dataset.f = "0";
+          } else {
+            s.setAttribute("fill", "#ff6b6b");
+            s.setAttribute("stroke", "#ff6b6b");
+            b.dataset.f = "1";
+          }
+          b.style.transform = "scale(1.3)";
+          setTimeout(() => (b.style.transform = ""), 200);
+        }
+      });
+
+      // ═══ UPDATED SIGN IN LOGIC ═══
+      
+      const overlay = document.getElementById("signinOverlay");
+      const step1 = document.getElementById("login-step-1");
+      const step2 = document.getElementById("login-step-2");
+      const emailInput = document.getElementById("emailInput");
+      const passwordInput = document.getElementById("passwordInput");
+      const emailGroup = document.getElementById("emailGroup");
+      const passwordGroup = document.getElementById("passwordGroup");
+      const displayEmail = document.getElementById("displayEmail");
+      const globalError = document.getElementById("globalError");
+      const backBtn = document.getElementById("signinBack");
+      const continueBtn = document.getElementById("continueBtn");
+      const loginBtn = document.getElementById("loginBtn");
+
+      function openSign() {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        resetLoginState();
+      }
+      
+      function closeSign() {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function resetLoginState() {
+        // Reset inputs
+        emailInput.value = "";
+        passwordInput.value = "";
+        emailGroup.classList.remove("error");
+        passwordGroup.classList.remove("error");
+        globalError.classList.remove("show");
+        
+        // Reset to Step 1
+        step1.classList.remove("hidden", "fade-out");
+        step2.classList.add("hidden");
+        backBtn.classList.remove("active");
+      }
+
+      function transitionToStep2() {
+        const email = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+          emailGroup.classList.add("error");
+          // Shake animation logic
+          emailInput.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(0)' }
+          ], { duration: 300 });
+          return;
+        }
+
+        emailGroup.classList.remove("error");
+        
+        // Transition Animation
+        step1.classList.add("fade-out");
+        setTimeout(() => {
+          step1.classList.add("hidden");
+          step1.classList.remove("fade-out");
+          
+          displayEmail.textContent = email;
+          step2.classList.remove("hidden");
+          // Trigger reflow
+          void step2.offsetWidth; 
+          
+          // Enable back button
+          backBtn.classList.add("active");
+          
+          // Focus password
+          passwordInput.focus();
+        }, 300);
+      }
+
+      function handleLogin() {
+        const password = passwordInput.value;
+        
+        if (!password) {
+          passwordGroup.classList.add("error");
+          passwordInput.focus();
+          passwordInput.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(0)' }
+          ], { duration: 300 });
+          return;
+        }
+
+        passwordGroup.classList.remove("error");
+
+        // Simulate API Call
+        loginBtn.classList.add("loading");
+        
+        setTimeout(() => {
+          loginBtn.classList.remove("loading");
+          // Simulation: Fail if password is "error", else succeed
+          if (password.toLowerCase() === 'error') {
+             globalError.textContent = "Incorrect email or password. Please try again.";
+             globalError.classList.add("show");
+          } else {
+            // Success simulation
+            globalError.classList.remove("show");
+            loginBtn.innerHTML = "Success!";
+            loginBtn.style.backgroundColor = "#00e36b"; // Green
+            setTimeout(() => {
+              closeSign();
+              // Reset button style after closing
+              setTimeout(() => {
+                 loginBtn.innerHTML = "Log in now";
+                 loginBtn.style.backgroundColor = "";
+                 resetLoginState();
+              }, 500);
+            }, 800);
+          }
+        }, 1500);
+      }
+
+      function backToStep1() {
+        step2.classList.add("hidden");
+        step1.classList.remove("hidden");
+        step1.classList.add("fade-out"); // Start slightly invisible then fade in
+        requestAnimationFrame(() => {
+          step1.classList.remove("fade-out");
+        });
+        backBtn.classList.remove("active");
+        passwordGroup.classList.remove("error");
+        globalError.classList.remove("show");
+      }
+
+      // Event Listeners for Sign In
+      document.getElementById("topSignin").onclick = openSign;
+      document.getElementById("navSignin").onclick = openSign;
+      document.getElementById("mobileSignin").onclick = () => {
+        openSign();
+        mo = false;
+        hb.classList.remove("open");
+        mm.classList.remove("open");
+      };
+      
+      backBtn.onclick = backToStep1;
+      document.getElementById("changeEmailBtn").onclick = backToStep1;
+
+      continueBtn.onclick = transitionToStep2;
+      loginBtn.onclick = handleLogin;
+
+      // Handle "Enter" key
+      emailInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") transitionToStep2();
+      });
+      passwordInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleLogin();
+      });
+      
+      // Clear errors on input
+      emailInput.addEventListener("input", () => emailGroup.classList.remove("error"));
+      passwordInput.addEventListener("input", () => passwordGroup.classList.remove("error"));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSign();
+      });
+
+
+      // Footer accordion
+      function toggleAccordion(el) {
+        const body = el.nextElementSibling;
+        const isOpen = body.classList.contains("open");
+        document
+          .querySelectorAll(".accordion-body")
+          .forEach((b) => b.classList.remove("open"));
+        document
+          .querySelectorAll(".accordion-header")
+          .forEach((h) => h.classList.remove("open"));
+        if (!isOpen) {
+          body.classList.add("open");
+          el.classList.add("open");
+        }
+      }
+
+      // Nav scroll effect
+      window.addEventListener("scroll", () => {
+        const n = document.querySelector(".mainnav");
+        n.style.background =
+          window.scrollY > 40 ? "rgba(24,24,28,.95)" : "var(--bg-nav)";
+      });
+    </script>
+  </body>
+</html>
